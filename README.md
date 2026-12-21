@@ -37,7 +37,7 @@ DruNkAfoNwiNe/
 │       └── Resources/
 │           └── default-profiles.json   # Bundled fallback compatibility rules
 ├── Tests/DruNkAfoNwiNeCoreTests/       # XCTest unit tests
-└── .github/workflows/macos-build.yml   # GitHub Actions macOS-14 build & test pipeline
+└── .github/workflows/macos-build.yml   # GitHub Actions macOS-15 build & test pipeline
 ```
 
 ---
