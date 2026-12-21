@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-20T00:00:00Z",
+  "rules": [
+    {
+      "id": "rule-steam-client",
+      "displayName": "Windows Steam Client",
+      "match": {
+        "executableNames": ["steam.exe", "steamsetup.exe"]
+      },
+      "recommendedBackend": "wined3d",
+      "environment": {
+        "WINEDEBUG": "-all"
+      },
+      "launchArguments": ["-no-sandbox", "-cef-disable-gpu"],
+      "dllOverrides": {},
+      "notes": "Disables CEF GPU acceleration and sandbox inside Wine-WOW64 to prevent black-screen crashes."
+    },
+    {
+      "id": "rule-d3d9-legacy-32bit",
+      "displayName": "Legacy 32-Bit Direct3D 9 Default",
+      "match": {
+        "architecture": "x86"
+      },
+      "recommendedBackend": "wined3d",
+      "environment": {
+        "WINEDEBUG": "-all"
+      },
+      "launchArguments": [],
+      "dllOverrides": {},
+      "notes": "Gcenx DXVK-macOS targets 64-bit D3D10/11 on MoltenVK; 32-bit titles default to WineD3D unless overridden."
+    },
+    {
+      "id": "rule-dx11-64bit-dxmt",
+      "displayName": "Modern 64-Bit Direct3D 10/11 Default",
+      "match": {
+        "architecture": "x64"
+      },
+      "recommendedBackend": "dxmt",
+      "environment": {
+        "DXMT_LOG_LEVEL": "none",
+        "MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS": "0"
+      },
+      "launchArguments": [],
+      "dllOverrides": {
+        "dxgi": "n,b",
+        "d3d11": "n,b",
+        "d3d10core": "n,b"
+      },
+      "notes": "Routes 64-bit D3D10/11 directly to Apple Metal via DXMT when installed; falls back to DXVK-macOS."
+    },
+    {
+      "id": "rule-dxvk-community-fallout-nv",
+      "displayName": "Fallout: New Vegas",
+      "match": {
+        "executableNames": ["falloutnv.exe", "falloutnvlauncher.exe"],
+        "steamAppIDs": ["22380"]
+      },
+      "recommendedBackend": "wined3d",
+      "environment": {
+        "WINEDEBUG": "-all"
+      },
+      "launchArguments": [],
+      "dllOverrides": {
+        "d3d9": "b"
+      },
+      "notes": "32-bit D3D9 title; uses built-in WineD3D backend for reliable Apple Silicon compatibility."
+    },
+    {
+      "id": "rule-dxvk-community-skyrim-se",
+      "displayName": "The Elder Scrolls V: Skyrim Special Edition",
+      "match": {
+        "executableNames": ["skyrimse.exe", "skyrimselauncher.exe"],
+        "steamAppIDs": ["489830"]
+      },
+      "recommendedBackend": "dxmt",
+      "environment": {
+        "DXMT_LOG_LEVEL": "none"
+      },
+      "launchArguments": [],
+      "dllOverrides": {
+        "dxgi": "n,b",
+        "d3d11": "n,b",
+        "d3d10core": "n,b",
+        "xaudio2_7": "n,b"
+      },
+      "notes": "64-bit D3D11 title; performs best with DXMT Metal translation and native xaudio2_7 override."
+    },
+    {
+      "id": "rule-dxvk-community-terraria",
+      "displayName": "Terraria",
+      "match": {
+        "executableNames": ["terraria.exe"],
+        "steamAppIDs": ["105600"]
+      },
+      "recommendedBackend": "wined3d",
+      "environment": {
+        "WINEDEBUG": "-all"
+      },
+      "launchArguments": [],
+      "dllOverrides": {},
+      "notes": "Legacy 32-bit XNA/FNA title."
+    },
+    {
+      "id": "rule-dxvk-community-witcher3",
+      "displayName": "The Witcher 3: Wild Hunt",
+      "match": {
+        "executableNames": ["witcher3.exe"],
+        "steamAppIDs": ["292030"]
+      },
+      "recommendedBackend": "dxvk",
+      "environment": {
+        "DXVK_HUD": "0",
+        "MVK_CONFIG_USE_METAL_ARGUMENT_BUFFERS": "1"
+      },
+      "launchArguments": [],
+      "dllOverrides": {
+        "dxgi": "n,b",
+        "d3d11": "n,b",
+        "d3d10core": "n,b"
+      },
+      "notes": "D3D11 mode recommended on macOS via DXVK-macOS + MoltenVK."
+    },
+    {
+      "id": "rule-dxvk-community-hl2",
+      "displayName": "Half-Life 2",
+      "match": {
+        "executableNames": ["hl2.exe"],
+        "steamAppIDs": ["220"]
+      },
+      "recommendedBackend": "wined3d",
+      "environment": {
+        "WINEDEBUG": "-all"
+      },
+      "launchArguments": [],
+      "dllOverrides": {},
+      "notes": "32-bit Source engine title; runs reliably with WineD3D."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>DruNkAfoNwiNe</string>
+    <key>CFBundleExecutable</key>
+    <string>DruNkAfoNwiNe</string>
+    <key>CFBundleIdentifier</key>
+    <string>org.drunkafonwine.app</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>DruNkAfoNwiNe</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.games</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSHumanReadableCopyright</key>
+    <string>Copyright © 2026 DruNkAfoNwiNe Contributors. MIT License.</string>
+    <!-- Sparkle 2 auto-update configuration.
+         Replace SUFeedURL and SUPublicEDKey with your release appcast and EdDSA public key
+         generated via Sparkle's `./bin/generate_keys` before shipping. -->
+    <key>SUEnableAutomaticChecks</key>
+    <true/>
+    <key>SUFeedURL</key>
+    <string>https://example.org/drunkafonwine/appcast.xml</string>
+    <key>SUPublicEDKey</key>
+    <string>REPLACE_WITH_SPARKLE_EDDSA_PUBLIC_KEY</string>
+</dict>
+</plist>

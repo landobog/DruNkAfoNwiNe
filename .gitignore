@@ -1,0 +1,23 @@
+# Xcode & SwiftPM
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+*.xcuserdata/
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# DruNkAfoNwiNe runtime artifacts (if tested locally)
+Runtimes/
+Prefixes/
+Downloads/
+ShaderCache/
+Logs/
+Backups/
+*.dxvk-cache
