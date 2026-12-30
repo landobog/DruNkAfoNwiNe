@@ -2,7 +2,20 @@
 
 An open-source **Swift / SwiftUI macOS application** for Apple Silicon (arm64) that runs 32-bit legacy Windows games and Windows Steam titles without terminal commands, registry editing, or manual Wine configuration.
 
-> **Environment Note:** This project was authored on a Linux development box without macOS, Xcode, SwiftUI, Metal, or Apple Silicon. All Swift source files, models, tests, and CI workflows are ready to open and build on **macOS 14+ (Xcode 15.3+ / Swift 5.10+)**, where `swift build`, `swift test`, code signing, notarization, and live Wine-WOW64 testing must be run.
+## Download for macOS (Apple Silicon)
+
+[![Download Latest Release](https://img.shields.io/github/v/release/landobog/DruNkAfoNwiNe?label=Download%20Latest&style=for-the-badge)](https://github.com/landobog/DruNkAfoNwiNe/releases/latest)
+
+**No Xcode or terminal build required:**
+1. Click **[Latest Release](https://github.com/landobog/DruNkAfoNwiNe/releases/latest)** (or **Releases** on the right sidebar of this page).
+2. Download **`DruNkAfoNwiNe-macOS-arm64.zip`**.
+3. Double-click the zip to extract **`DruNkAfoNwiNe.app`**, then drag it into your **Applications** folder.
+4. **First launch:** Because this community build is ad-hoc signed (not Apple Developer ID notarized), **Right-click** `DruNkAfoNwiNe.app` → **Open** → **Open**. If macOS still warns that the app is damaged or cannot be verified, run this once in Terminal:
+   ```bash
+   xattr -cr /Applications/DruNkAfoNwiNe.app
+   ```
+
+> **Requirements:** macOS 14.0+ on Apple Silicon (M1 / M2 / M3 / M4). Built & unit-tested automatically on GitHub Actions (`macos-15`, Xcode 16.4 / Swift 6.1.2). Live Wine-WOW64, DXVK-macOS, DXMT, and Steam gameplay still require testing on a physical Mac.
 
 ---
 

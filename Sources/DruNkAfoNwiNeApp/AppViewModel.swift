@@ -67,7 +67,7 @@ final class AppViewModel: ObservableObject {
         let runner = WineProcessRunner()
         let envBuilder = WineEnvironmentBuilder(paths: paths)
         let prefixMgr = PrefixManager(paths: paths, runner: runner, environmentBuilder: envBuilder)
-        let bundledProfilesURL = Bundle.module.url(forResource: "default-profiles", withExtension: "json")
+        let bundledProfilesURL = Self.resolveBundledProfilesURL()
 
         self.bootstrapManager = BootstrapManager(paths: paths)
         self.processRunner = runner
@@ -458,5 +458,33 @@ final class AppViewModel: ObservableObject {
     private func showBanner(_ message: String, isError: Bool) {
         bannerMessage = message
         bannerIsError = isError
+    }
+
+    /// Resolves `default-profiles.json` safely in both packaged `.app` bundles
+    /// (where SwiftPM resource bundles live inside `Contents/Resources/`) and `swift run`.
+    private static func resolveBundledProfilesURL() -> URL? {
+        let bundleName = "DruNkAfoNwiNe_DruNkAfoNwiNeApp.bundle"
+        let candidates: [URL?] = [
+            Bundle.main.resourceURL?.appendingPathComponent(bundleName),
+            Bundle.main.bundleURL.appendingPathComponent(bundleName)
+        ]
+
+        for case let candidateURL? in candidates {
+            if let resourceBundle = Bundle(url: candidateURL),
+               let url = resourceBundle.url(forResource: "default-profiles", withExtension: "json") {
+                return url
+            }
+        }
+
+        if let direct = Bundle.main.url(forResource: "default-profiles", withExtension: "json") {
+            return direct
+        }
+
+        // Only consult SwiftPM's generated Bundle.module outside a standalone .app bundle.
+        if Bundle.main.bundleURL.pathExtension != "app" {
+            return Bundle.module.url(forResource: "default-profiles", withExtension: "json")
+        }
+
+        return nil
     }
 }

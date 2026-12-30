@@ -1,9 +1,14 @@
-name: macOS Build & Test
+name: macOS Build & Release
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-and-test:
@@ -25,3 +30,60 @@ jobs:
 
       - name: Run unit tests
         run: swift test
+
+      - name: Determine version
+        id: version
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VER="${GITHUB_REF_NAME#v}"
+          else
+            VER="0.1.0-dev"
+          fi
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Package DruNkAfoNwiNe.app
+        run: ./scripts/package-app.sh dist "${{ steps.version.outputs.version }}"
+
+      - name: Upload macOS app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DruNkAfoNwiNe-macOS-arm64
+          path: |
+            dist/DruNkAfoNwiNe-macOS-arm64.zip
+            dist/DruNkAfoNwiNe-macOS-arm64.zip.sha256
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES=$(cat <<EOF
+          ## DruNkAfoNwiNe ${GITHUB_REF_NAME} (macOS Apple Silicon)
+
+          ### Quick Install
+          1. Download **\`DruNkAfoNwiNe-macOS-arm64.zip\`** below.
+          2. Double-click the zip to extract **\`DruNkAfoNwiNe.app\`**.
+          3. Drag **\`DruNkAfoNwiNe.app\`** into your **Applications** folder.
+          4. **First launch:** Because this open-source build is ad-hoc signed (not Apple notarized), **Right-click** \`DruNkAfoNwiNe.app\` → **Open** → **Open** (or run \`xattr -cr /Applications/DruNkAfoNwiNe.app\` in Terminal once if macOS blocks it).
+
+          ### Checksum (SHA-256)
+          \`\`\`
+          $(cat dist/DruNkAfoNwiNe-macOS-arm64.zip.sha256)
+          \`\`\`
+
+          Built on \`macos-15\` (arm64) with Xcode 16.4 / Swift 6.1.2. Includes embedded \`Sparkle.framework\` and bundled fallback compatibility rules.
+          EOF
+          )
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" \
+              dist/DruNkAfoNwiNe-macOS-arm64.zip \
+              dist/DruNkAfoNwiNe-macOS-arm64.zip.sha256 \
+              --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              dist/DruNkAfoNwiNe-macOS-arm64.zip \
+              dist/DruNkAfoNwiNe-macOS-arm64.zip.sha256 \
+              --title "DruNkAfoNwiNe ${GITHUB_REF_NAME}" \
+              --notes "$NOTES" \
+              --latest
+          fi
