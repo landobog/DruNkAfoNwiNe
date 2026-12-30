@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-and-test:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -71,7 +71,7 @@ jobs:
           $(cat dist/DruNkAfoNwiNe-macOS-arm64.zip.sha256)
           \`\`\`
 
-          Built on \`macos-15\` (arm64) with Xcode 16.4 / Swift 6.1.2. Includes embedded \`Sparkle.framework\` and bundled fallback compatibility rules.
+          Built on \`macos-26\` (arm64) with $(xcodebuild -version | head -n 1) / $(swift --version | head -n 1). Includes embedded \`Sparkle.framework\` and bundled fallback compatibility rules.
           EOF
           )
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then

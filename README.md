@@ -15,7 +15,7 @@ An open-source **Swift / SwiftUI macOS application** for Apple Silicon (arm64) t
    xattr -cr /Applications/DruNkAfoNwiNe.app
    ```
 
-> **Requirements:** macOS 14.0+ on Apple Silicon (M1 / M2 / M3 / M4). Built & unit-tested automatically on GitHub Actions (`macos-15`, Xcode 16.4 / Swift 6.1.2). Live Wine-WOW64, DXVK-macOS, DXMT, and Steam gameplay still require testing on a physical Mac.
+> **Requirements:** macOS 14.0+ on Apple Silicon (M1 / M2 / M3 / M4). Built & unit-tested automatically on GitHub Actions (`macos-26`, arm64). Live Wine-WOW64, DXVK-macOS, DXMT, and Steam gameplay still require testing on a physical Mac.
 
 ---
 
@@ -50,7 +50,7 @@ DruNkAfoNwiNe/
 │       └── Resources/
 │           └── default-profiles.json   # Bundled fallback compatibility rules
 ├── Tests/DruNkAfoNwiNeCoreTests/       # XCTest unit tests
-└── .github/workflows/macos-build.yml   # GitHub Actions macOS-15 build & test pipeline
+└── .github/workflows/macos-build.yml   # GitHub Actions macOS-26 build & release pipeline
 ```
 
 ---
